@@ -18,6 +18,8 @@
           <Main4 v-if="showComponent === 'Main4'" />
 
           <Profile v-if="showComponent === 'Profile'" :userInfo="userInfo" @updated="getUserInfoData" />
+
+          <ProjectGuide v-if="showComponent === 'Guide'" />
         </el-main>
       </el-container>
     </el-container>
@@ -32,18 +34,21 @@ import Main2 from '../components/Main2.vue'
 import Main3 from '../components/Main3.vue'
 import Main4 from '../components/Main4.vue'
 import Profile from '../components/Profile.vue'
+import ProjectGuide from '../components/ProjectGuide.vue'
 import { onMounted, ref ,onBeforeUnmount} from 'vue'
+import { useRoute } from 'vue-router'
 import { getUserInfo } from '@/api'
 import { reactive } from 'vue'
 import emitter from '@/utils/eventBus'
 
 
-const pageTitles = { Main: '图书馆藏', Main2: '用户管理', Main3: '我的借阅', Main4: '全部借阅', Profile: '个人中心' };
+const pageTitles = { Main: '图书馆藏', Main2: '用户管理', Main3: '我的借阅', Main4: '全部借阅', Profile: '个人中心', Guide: '学习指南' };
+const route = useRoute()
 const isCollapse = ref(false)
 const handleCollapse = () => {
   isCollapse.value = !isCollapse.value
 }
-const showComponent = ref('Main'); // 默认显示Main组件  
+const showComponent = ref(route.query.tab === 'books' ? 'Main' : 'Guide'); // 默认显示学习指南  
   
 const updateMainShow = (type) => {  
   if (type === 'Allbook' ) {  
@@ -63,6 +68,9 @@ const updateMainShow = (type) => {
   }
   else if(type === 'profile') {
     showComponent.value = 'Profile';
+  }
+  else if(type === 'guide') {
+    showComponent.value = 'Guide';
   }
   else {  
     // 默认情况或未知类型  

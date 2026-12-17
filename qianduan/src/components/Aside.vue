@@ -2,6 +2,7 @@
   <nav class="sidebar">
     <div class="brand"><span class="brand-mark">阅</span><div v-if="!isCollapse"><strong>实验室图书馆</strong><small>LAB LIBRARY</small></div></div>
     <el-menu :collapse="isCollapse" :default-active="active" background-color="#182537" text-color="#aebbd0" active-text-color="#fff">
+      <el-menu-item index="Guide" @click="select('guide')"><el-icon><Compass /></el-icon><template #title>学习指南</template></el-menu-item>
       <el-menu-item index="Main" @click="select('Allbook')"><el-icon><Reading /></el-icon><template #title>图书馆藏</template></el-menu-item>
       <el-menu-item index="Main3" @click="select('situation')"><el-icon><Collection /></el-icon><template #title>我的借阅</template></el-menu-item>
       <el-menu-item v-if="isAdmin" index="Main4" @click="select('allsituation')"><el-icon><List /></el-icon><template #title>全部借阅</template></el-menu-item>
